@@ -13,7 +13,7 @@ Open **/admin/** on the deployed website and sign in with the Cloudflare Pages s
 - **Site Settings:** manage brand name, tagline, canonical website URL, contact email and Google Search Console verification token.
 - **Media Library:** upload JPG, PNG, WEBP and GIF images (maximum 8 MB) to the private R2 bucket and use the generated same-site image paths in page, product and article fields.
 
-The visual editor stores page layouts as JSON in R2. Publishing is immediate; it does not require a Git commit or a new Pages deployment. The initial R2 content is seeded from the existing repository content on first sign-in.
+The visual editor stores page layouts as JSON in R2. Publishing is immediate; it does not require a Git commit or a new Pages deployment. The initial R2 content is seeded from the existing repository content on first sign-in. The Contact page's form opens the visitor's configured email application (mailto); it does not send mail through a server. A WhatsApp button appears when a number is entered in Site Settings.
 
 ## Cloudflare Pages deployment
 
