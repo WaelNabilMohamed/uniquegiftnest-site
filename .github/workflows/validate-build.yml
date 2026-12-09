@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm install --no-audit --no-fund
       - run: npm run build
       - name: Validate Pages Function syntax
         run: |
@@ -21,6 +22,9 @@ jobs:
           node --check functions/api/admin/login.js
           node --check functions/api/media/upload.js
           node --check 'functions/media/[[path]].js'
+          node --check 'functions/[[path]].js'
+          node --check functions/api/admin/content.js
+          node --check functions/sitemap.xml.js
       - name: Verify generated pages
         run: |
           test -f dist/index.html
@@ -33,4 +37,8 @@ jobs:
           test -f dist/contact/index.html
           test -f dist/sitemap.xml
           test -f dist/robots.txt
+          test -f dist/admin/index.html
           test -f dist/admin/media/index.html
+          test -f dist/_routes.json
+          test -f content/site-default.json
+          grep -q 'Page Builder' dist/admin/index.html
