@@ -3,7 +3,6 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "dist");
-const settings = await readJson(path.join(ROOT, "content/settings.json"), {});
 const SITE_URL = (process.env.SITE_URL || settings.site_url || "https://uniquegiftnest.pages.dev").replace(/\/$/, "");
 const PLACEHOLDER = "/assets/images/gift-placeholder.svg";
 
@@ -11,6 +10,7 @@ const readJson = async (file, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(file, "utf8")); }
   catch { return fallback; }
 };
+const settings = await readJson(path.join(ROOT, "content/settings.json"), {});
 const readCollection = async (dir) => {
   try {
     const names = (await fs.readdir(dir)).filter((name) => name.endsWith(".json")).sort();
