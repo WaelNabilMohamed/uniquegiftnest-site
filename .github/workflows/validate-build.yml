@@ -16,6 +16,7 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      - run: npx --yes wrangler@4.171.0 pages functions build functions --outfile=dist/_worker.js --compatibility-date=2026-12-09
       - name: Validate Pages Function syntax
         run: |
           node --check functions/_middleware.js
@@ -47,5 +48,6 @@ jobs:
           test -f dist/admin/index.html
           test -f dist/admin/media/index.html
           test -f dist/_routes.json
+          test -f dist/_worker.js
           test -f content/site-default.json
           test -n "$(find dist/admin/assets -maxdepth 1 -type f -name '*.js' -print -quit)"
