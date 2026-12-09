@@ -15,6 +15,11 @@ jobs:
         with:
           node-version: 22
       - run: npm run build
+      - name: Validate Pages Function syntax
+        run: |
+          node --check functions/api/admin/login.js
+          node --check functions/api/media/upload.js
+          node --check 'functions/media/[[path]].js'
       - name: Verify generated pages
         run: |
           test -f dist/index.html
@@ -27,3 +32,4 @@ jobs:
           test -f dist/contact/index.html
           test -f dist/sitemap.xml
           test -f dist/robots.txt
+          test -f dist/admin/media/index.html
