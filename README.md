@@ -4,39 +4,48 @@ A lightweight affiliate-discovery website for personalized gifts. Visitors brows
 
 ## Content management
 
-The repository is configured for [Pages CMS](https://app.pagescms.org/). Sign in with GitHub, install its GitHub App for this repository, then open this repository. The `.pages.yml` file exposes:
+The repository is configured for [Pages CMS](https://app.pagescms.org/). Sign in with GitHub, authorize the repository, then open it in Pages CMS.
 
-- Products: create, edit, activate/deactivate and delete gift listings.
-- Website pages: edit the copy and SEO fields for the main collections and static pages.
-- Blog posts: create and manage gift guides.
-- Site settings: brand name, tagline, canonical site URL and contact email.
+- **Products:** create, edit, activate/deactivate and delete gift listings.
+- **Website pages:** edit page copy, visibility and SEO fields.
+- **Blog:** create gift guides, control publication and edit SEO fields.
+- **Site settings:** brand, tagline, canonical URL, contact email and Google Search Console verification token.
 
-Changes are committed to GitHub by Pages CMS. Cloudflare Pages can deploy every commit automatically.
+Each save is committed to GitHub. Cloudflare Pages can automatically rebuild from commits on the production branch.
 
-## Cloudflare Pages build settings
+## Cloudflare Pages deployment
 
-- Production branch: `main` after the MVP is reviewed and merged.
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Root directory: `/`
-- Environment variable (optional): `SITE_URL` set to the public site origin. The default is `https://uniquegiftnest.pages.dev`.
+- Node.js: 20 or newer
+- Set `SITE_URL` to the final public origin after deployment (for example, the assigned `pages.dev` URL). When moving to a custom domain later, update `SITE_URL` and the CMS Site URL setting; the page paths remain unchanged.
 
-The build creates the homepage, Shop, Wedding, Birthday, New Baby, About, Blog and Contact pages, plus `robots.txt` and `sitemap.xml`.
+The build generates Home, Shop, Wedding, Birthday, New Baby, About, Blog and Contact pages, plus canonical tags, robots.txt and sitemap.xml.
 
-## Images
+## R2 media library
 
-The free hosted Pages CMS setup stores uploaded media in `assets/uploads` in this repository. The site is prepared to serve images from that path. Cloudflare R2 is not yet connected: Pages CMS hosted cloud-storage integration requires its Pro plan. Do not enter R2 credentials into GitHub or commit secrets. A separate R2 upload integration must be deployed and tested before switching the media library.
+A private upload tool is included at **/admin/media/**. It uploads JPG, PNG, WEBP and GIF images (maximum 8 MB) to an R2 bucket and serves them through same-origin URLs such as `/media/uploads/2026/12/<id>.webp`. SVG uploads are rejected. The R2 bucket is private; visitors receive images through the Pages Function route.
+
+Before using the media tool, configure these Cloudflare Pages settings:
+
+1. Create an R2 bucket named **uniquegiftnest-media**.
+2. Add an R2 binding named **MEDIA_BUCKET** and bind it to that bucket.
+3. Add an encrypted Pages environment variable named **ADMIN_PASSWORD**. Use a long, unique password; never put it in this repository.
+4. Redeploy the Pages project so the Functions receive the binding and secret.
+
+Then open `/admin/media/`, sign in, upload an image and copy its returned path into the product **R2 image path** or blog **R2 cover image path** field in Pages CMS. The session cookie is HttpOnly, Secure, SameSite=Strict and expires after eight hours.
+
+If R2 is not configured, the public site can still build and deploy, but media upload and retrieval will return a configuration error until the binding is added.
 
 ## Affiliate links
 
-Only HTTPS links on `zazzle.com` domains are rendered as product links. Add the tracked Zazzle self-promotion/affiliate URL in the product's `Zazzle affiliate URL` field. Products appear publicly only when `Active` is enabled.
+Only HTTPS links on `zazzle.com` and its subdomains are rendered as product links. Add the tracked Zazzle self-promotion/affiliate URL in the product's **Zazzle affiliate URL** field. Products appear publicly only when **Active** is enabled. The site does not accept payments or handle fulfilment.
 
 ## Local build
-
-Requires Node.js 20 or newer:
 
 ```bash
 npm run build
 ```
 
-The generated website is written to `dist/`. The source content remains in `content/`.
+The generated website is written to `dist/`; source content remains in `content/`.

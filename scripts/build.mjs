@@ -78,6 +78,8 @@ const tagline = esc(settings.tagline || "Personalized gifts made meaningful.");
 await fs.rm(OUT, { recursive: true, force: true });
 await mkdir(OUT);
 await fs.cp(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
+// Keep the private media uploader available as a Pages static route.
+await fs.cp(path.join(ROOT, "admin"), path.join(OUT, "admin"), { recursive: true });
 
 function productCard(product) {
   const title = esc(product.title || "Personalized gift");
