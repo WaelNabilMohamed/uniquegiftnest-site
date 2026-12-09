@@ -1,7 +1,3 @@
-media:
-  input: assets/uploads
-  output: /assets/uploads
-
 content:
   - name: products
     label: Products
@@ -29,7 +25,8 @@ content:
       - name: description
         type: text
       - name: image
-        type: image
+        label: R2 image path (copy from /admin/media)
+        type: string
       - name: zazzle_url
         label: Zazzle affiliate URL
         type: string
@@ -92,7 +89,8 @@ content:
       - name: excerpt
         type: text
       - name: cover
-        type: image
+        label: R2 cover image path (copy from /admin/media)
+        type: string
       - name: body
         label: Article content (plain text; paragraphs separated by a blank line)
         type: text
