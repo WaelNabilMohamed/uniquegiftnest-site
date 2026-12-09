@@ -28,6 +28,17 @@ Add an encrypted Pages secret named **ADMIN_PASSWORD**. Use a long, unique passw
 
 The public pages are rendered from the saved R2 content through Pages Functions. Static assets (CSS, JavaScript and the admin app) are served as static files. The content API, page rendering and media delivery require the R2 binding.
 
+
+## Free-tier capacity notes
+
+Cloudflare's published Free limits currently include:
+
+- Pages builds: up to 500 per month. Normal page edits and product/article publishing are saved to R2 and do not trigger a build.
+- Workers/Pages Functions: 100,000 invocations per day and 10 ms CPU time per request. Dynamic HTML page requests, admin API calls and R2 media requests routed through Functions share this account-level daily request allowance. Requests for static CSS, JavaScript and other assets that bypass Functions are free and unlimited.
+- R2 Standard: 10 GB-month storage, 1 million Class A operations and 10 million Class B operations per month; internet egress is free.
+
+These are account-wide limits and can change. Monitor Cloudflare usage; usage beyond the included R2 allowance can be billable. [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) · [Pages Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/) · [R2 pricing](https://developers.cloudflare.com/r2/pricing/) · [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+
 ## Domain and search
 
 Set the canonical URL in **Site Settings**. For a later custom-domain move, update it to the new HTTPS origin and set the Pages variable `CANONICAL_HOST` to the new hostname only (no protocol). The included middleware issues permanent 301 redirects from the old host while preserving the requested path and query string.
