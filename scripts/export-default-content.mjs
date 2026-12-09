@@ -15,7 +15,7 @@ const text=(heading,body,eyebrow="")=>make("TextSection",{eyebrow,heading,body,a
 const grid=(heading,category="All")=>make("ProductGrid",{heading,category,limit:9});
 const categoryCards=make("CategoryCards",{heading:"Gifts for life's lovely moments",intro:"Find something meaningful for every celebration."});
 const page=(slug,title,blocks,legacy={})=>({title:legacy.title||title,seoTitle:legacy.seo_title||"",seoDescription:legacy.seo_description||legacy.description||"",data:{root:{props:{pageTitle:legacy.heading||title,seoDescription:legacy.seo_description||legacy.description||""}},content:blocks}});
-const homeLegacy=pageMap.get("home")||{};
+const homeLegacy={...(pageMap.get("home")||{}),heading:settings.home_heading||"Make every gift feel uniquely theirs.",seo_title:settings.home_seo_title||"Personalized Gifts | UniqueGiftNest",seo_description:settings.home_seo_description||"Discover thoughtful personalized gifts for weddings, birthdays and new babies."};
 const content={
  version:1,
  settings:{brand:settings.brand||"UniqueGiftNest",tagline:settings.tagline||"Personalized gifts made meaningful.",site_url:settings.site_url||"",contact_email:settings.contact_email||"",whatsapp_number:settings.whatsapp_number||"",google_site_verification:settings.google_site_verification||""},
