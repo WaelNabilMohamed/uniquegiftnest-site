@@ -19,7 +19,7 @@ Each save is committed to GitHub. Cloudflare Pages can automatically rebuild fro
 - Build output directory: `dist`
 - Root directory: `/`
 - Node.js: 20 or newer
-- Set `SITE_URL` to the final public origin after deployment (for example, the assigned `pages.dev` URL). When moving to a custom domain later, update `SITE_URL` and the CMS Site URL setting; the page paths remain unchanged.
+- Set `SITE_URL` to the final public origin after deployment (for example, `https://uniquegiftnest-site.pages.dev`). For a later custom-domain move, set `SITE_URL` to the new origin and add `CANONICAL_HOST` as the new hostname only (no protocol). The included Pages middleware then issues permanent 301 redirects from the old host while preserving each path and query string; rebuild after changing `SITE_URL`.
 
 The build generates Home, Shop, Wedding, Birthday, New Baby, About, Blog and Contact pages, plus canonical tags, robots.txt and sitemap.xml.
 
