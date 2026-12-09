@@ -26,6 +26,9 @@ jobs:
           node --check 'functions/media/[[path]].js'
           node --check 'functions/[[path]].js'
           node --check functions/api/admin/content.js
+          node --check functions/api/admin/messages.js
+          node --check functions/api/admin/messages-delete.js
+          node --check functions/api/contact.js
           node --check functions/sitemap.xml.js
           node --check functions/robots.txt.js
           node --check scripts/export-default-content.mjs
