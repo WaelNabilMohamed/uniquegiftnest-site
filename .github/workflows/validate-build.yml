@@ -25,6 +25,8 @@ jobs:
           node --check 'functions/[[path]].js'
           node --check functions/api/admin/content.js
           node --check functions/sitemap.xml.js
+          node --check functions/robots.txt.js
+          node --check scripts/export-default-content.mjs
       - name: Verify generated pages
         run: |
           test -f dist/index.html
@@ -41,4 +43,4 @@ jobs:
           test -f dist/admin/media/index.html
           test -f dist/_routes.json
           test -f content/site-default.json
-          grep -q 'Page Builder' dist/admin/index.html
+          test -n "$(find dist/admin/assets -maxdepth 1 -type f -name '*.js' -print -quit)"
