@@ -114,6 +114,9 @@ content:
         type: string
       - name: contact_email
         type: string
+      - name: google_site_verification
+        label: Google Search Console verification token
+        type: string
 
 settings:
   content:
