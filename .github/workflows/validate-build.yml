@@ -1,0 +1,29 @@
+name: Validate website build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [cloudflare-mvp]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - name: Verify generated pages
+        run: |
+          test -f dist/index.html
+          test -f dist/wedding/index.html
+          test -f dist/birthday/index.html
+          test -f dist/new-baby/index.html
+          test -f dist/shop/index.html
+          test -f dist/about/index.html
+          test -f dist/blog/index.html
+          test -f dist/contact/index.html
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
