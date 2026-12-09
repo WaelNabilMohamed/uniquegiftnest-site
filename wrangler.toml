@@ -1,3 +1,7 @@
 name = "uniquegiftnest-site"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-09"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "uniquegiftnest-media"
