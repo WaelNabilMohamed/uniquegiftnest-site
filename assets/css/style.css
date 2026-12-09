@@ -52,3 +52,7 @@
 
 .contact-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .contact-status{max-width:560px;margin:10px auto;color:var(--purple);font-weight:700;font-size:13px}
+
+.builder-copy-text{white-space:pre-line}
+.contact-form input:disabled,.contact-form textarea:disabled,.contact-form select:disabled{background:#faf9fc;color:var(--muted)}
+.contact-form button:disabled{opacity:.7;cursor:default}
