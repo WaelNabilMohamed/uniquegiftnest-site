@@ -69,6 +69,7 @@ function productCard(product) {
 
 function shell({ title, description, slug, content }) {
   const canonical = slug ? `${SITE_URL}/${slug}/` : `${SITE_URL}/`;
+  const verification = settings.google_site_verification ? `<meta name="google-site-verification" content="${esc(settings.google_site_verification)}">` : "";
   const nav = [
     ["Shop", "/shop/"], ["Wedding", "/wedding/"], ["Birthday", "/birthday/"],
     ["New Baby", "/new-baby/"], ["About", "/about/"], ["Blog", "/blog/"], ["Contact", "/contact/"]
@@ -80,6 +81,7 @@ function shell({ title, description, slug, content }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(description || tagline)}">
   <meta name="theme-color" content="#6b4ce6">
+  ${verification}
   <title>${esc(title)} | ${brand}</title>
   <link rel="canonical" href="${esc(canonical)}">
   <link rel="stylesheet" href="/assets/css/style.css">
