@@ -46,7 +46,7 @@ content:
     format: json
     filename: "{primary}.json"
     view:
-      fields: [title, slug]
+      fields: [title, slug, published]
     fields:
       - name: title
         type: string
@@ -61,7 +61,8 @@ content:
       - name: intro
         type: text
       - name: body
-        type: rich-text
+        label: Page content (plain text; paragraphs separated by a blank line)
+        type: text
       - name: seo_title
         type: string
       - name: seo_description
@@ -93,7 +94,8 @@ content:
       - name: cover
         type: image
       - name: body
-        type: rich-text
+        label: Article content (plain text; paragraphs separated by a blank line)
+        type: text
       - name: seo_title
         type: string
       - name: seo_description
@@ -112,6 +114,25 @@ content:
         type: string
       - name: site_url
         type: string
+      - name: home_eyebrow
+        label: Homepage hero small heading
+        type: string
+      - name: home_heading
+        label: Homepage main heading
+        type: string
+      - name: home_intro
+        label: Homepage introduction
+        type: text
+      - name: home_about_heading
+        label: Homepage about heading
+        type: string
+      - name: home_about_text
+        label: Homepage about text
+        type: text
+      - name: home_seo_title
+        type: string
+      - name: home_seo_description
+        type: text
       - name: contact_email
         type: string
       - name: google_site_verification
