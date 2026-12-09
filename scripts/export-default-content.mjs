@@ -8,7 +8,7 @@ const legacyPages=await collection(path.join(root,"content/pages"));
 const products=await collection(path.join(root,"content/products"));
 const posts=await collection(path.join(root,"content/blog"));
 const pageMap=new Map(legacyPages.map(p=>[p.slug,p]));
-const make=(type,props)=>({type,props:{id:`${type.toLowerCase()}-${Math.random().toString(36).slice(2,9)}`,...props}});
+let blockId=0;\nconst make=(type,props)=>({type,props:{id:`${type.toLowerCase()}-${++blockId}`,...props}});
 const hero=(heading,body,eyebrow="Gifts with a personal touch",buttonLabel="Explore gift ideas",buttonUrl="/shop/")=>make("Hero",{eyebrow,heading,body,buttonLabel,buttonUrl,alignment:"left",tone:"lavender",imageUrl:""});
 const text=(heading,body,eyebrow="")=>make("TextSection",{eyebrow,heading,body,alignment:"left"});
 const grid=(heading,category="All")=>make("ProductGrid",{heading,category,limit:9});
