@@ -27,16 +27,11 @@ The build generates Home, Shop, Wedding, Birthday, New Baby, About, Blog and Con
 
 A private upload tool is included at **/admin/media/**. It uploads JPG, PNG, WEBP and GIF images (maximum 8 MB) to an R2 bucket and serves them through same-origin URLs such as `/media/uploads/2026/12/<id>.webp`. SVG uploads are rejected. The R2 bucket is private; visitors receive images through the Pages Function route.
 
-Before using the media tool, configure these Cloudflare Pages settings:
-
-1. Create an R2 bucket named **uniquegiftnest-media**.
-2. Add an R2 binding named **MEDIA_BUCKET** and bind it to that bucket.
-3. Add an encrypted Pages environment variable named **ADMIN_PASSWORD**. Use a long, unique password; never put it in this repository.
-4. Redeploy the Pages project so the Functions receive the binding and secret.
+The R2 binding is already declared in `wrangler.toml` as `MEDIA_BUCKET`, pointing to a bucket named **uniquegiftnest-media**. Create that bucket in Cloudflare R2 before the first Pages deployment; Wrangler will attach the binding during deployment. After creating the Pages project, add an encrypted Pages secret named **ADMIN_PASSWORD** (use a long, unique password; never put it in this repository), then redeploy so the Functions receive the secret.
 
 Then open `/admin/media/`, sign in, upload an image and copy its returned path into the product **R2 image path** or blog **R2 cover image path** field in Pages CMS. The session cookie is HttpOnly, Secure, SameSite=Strict and expires after eight hours.
 
-If R2 is not configured, the public site can still build and deploy, but media upload and retrieval will return a configuration error until the binding is added.
+The static website can build without Cloudflare credentials. The media endpoints require the named R2 bucket and the `ADMIN_PASSWORD` secret to be configured in Cloudflare.
 
 ## Affiliate links
 
