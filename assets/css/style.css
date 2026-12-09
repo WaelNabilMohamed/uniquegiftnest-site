@@ -28,3 +28,11 @@
 .contact-form label{display:grid;gap:6px;color:var(--ink);font-size:13px;font-weight:700}
 .contact-form input,.contact-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit}
 .contact-form .button{justify-self:start;border:0;cursor:pointer}
+
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-dropdown>.nav-parent{color:#514b60;text-decoration:none;font-size:13px;font-weight:650}
+.nav-submenu{display:none;position:absolute;z-index:30;top:100%;left:-14px;min-width:170px;padding:9px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 32px #35215c18}
+.nav-submenu a{display:block;padding:9px 11px;border-radius:7px;color:#514b60;text-decoration:none;font-size:12px;font-weight:650}
+.nav-submenu a:hover,.nav-submenu a[aria-current=page]{background:var(--lav);color:var(--purple)}
+.nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{display:block}
+@media(max-width:850px){.nav-dropdown{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.nav-submenu{display:flex;position:static;min-width:0;padding:0;border:0;box-shadow:none;gap:4px;flex-wrap:wrap}.nav-submenu a{padding:7px 9px;background:#faf8ff}}
