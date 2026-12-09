@@ -1,0 +1,120 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: products
+    label: Products
+    type: collection
+    path: content/products
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, category, active, featured]
+      default:
+        sort: sort_order
+        order: desc
+    fields:
+      - name: title
+        label: Product name
+        type: string
+        required: true
+      - name: slug
+        type: string
+        required: true
+      - name: category
+        type: select
+        options:
+          values: [Wedding, Birthday, New Baby]
+      - name: description
+        type: text
+      - name: image
+        type: image
+      - name: zazzle_url
+        label: Zazzle affiliate URL
+        type: string
+      - name: active
+        type: boolean
+      - name: featured
+        type: boolean
+      - name: sort_order
+        type: number
+  - name: pages
+    label: Website pages
+    type: collection
+    path: content/pages
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, slug]
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: slug
+        type: string
+        required: true
+      - name: description
+        type: text
+      - name: heading
+        type: string
+      - name: intro
+        type: text
+      - name: body
+        type: rich-text
+      - name: seo_title
+        type: string
+      - name: seo_description
+        type: text
+      - name: published
+        type: boolean
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: content/blog
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, date, published]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: slug
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: excerpt
+        type: text
+      - name: cover
+        type: image
+      - name: body
+        type: rich-text
+      - name: seo_title
+        type: string
+      - name: seo_description
+        type: text
+      - name: published
+        type: boolean
+  - name: settings
+    label: Site settings
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - name: brand
+        type: string
+      - name: tagline
+        type: string
+      - name: site_url
+        type: string
+      - name: contact_email
+        type: string
+
+settings:
+  content:
+    merge: true
