@@ -8,6 +8,7 @@ async function sign(secret, value) {
 }
 
 export async function onRequestPost({ request, env }) {
+  if (request.headers.get("origin") !== new URL(request.url).origin) return json({ error: "Invalid request origin." }, 403);
   if (!env.ADMIN_PASSWORD) return json({ error: "Admin password is not configured." }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
