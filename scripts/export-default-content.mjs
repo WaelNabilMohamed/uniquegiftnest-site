@@ -18,7 +18,7 @@ const page=(slug,title,blocks,legacy={})=>({title:legacy.title||title,seoTitle:l
 const homeLegacy=pageMap.get("home")||{};
 const content={
  version:1,
- settings:{brand:settings.brand||"UniqueGiftNest",tagline:settings.tagline||"Personalized gifts made meaningful.",site_url:settings.site_url||"",contact_email:settings.contact_email||"",google_site_verification:settings.google_site_verification||""},
+ settings:{brand:settings.brand||"UniqueGiftNest",tagline:settings.tagline||"Personalized gifts made meaningful.",site_url:settings.site_url||"",contact_email:settings.contact_email||"",whatsapp_number:settings.whatsapp_number||"",google_site_verification:settings.google_site_verification||""},
  pages:{
   home:page("home","Make every gift feel uniquely theirs.",[
    hero(settings.home_heading||"Make every gift feel uniquely theirs.",settings.home_intro||"Thoughtful personalized gifts for the moments that matter — chosen to make someone feel truly special.",settings.home_eyebrow||"Gifts with a personal touch","Explore gift ideas","/shop/"),
@@ -31,7 +31,7 @@ const content={
   "new-baby":page("new-baby","New Baby Gifts",[hero((pageMap.get("new-baby")||{}).heading||"Personalized New Baby Gifts",(pageMap.get("new-baby")||{}).intro||"Welcome a little one with something special.","A little bundle of joy"),text("Welcome the newest arrival",(pageMap.get("new-baby")||{}).body||"Celebrate a new arrival with a personal keepsake."),grid("New baby gift ideas","New Baby")],pageMap.get("new-baby")||{}),
   shop:page("shop","Shop Personalized Gifts",[hero((pageMap.get("shop")||{}).heading||"Shop Personalized Gifts",(pageMap.get("shop")||{}).intro||"Explore meaningful gifts for every occasion.","Find their perfect gift"),grid("All personalized gifts","All")],pageMap.get("shop")||{}),
   about:page("about","About UniqueGiftNest",[hero((pageMap.get("about")||{}).heading||"A little more meaningful",(pageMap.get("about")||{}).intro||"Thoughtful finds for life's lovely moments.","Our story","Learn more","/shop/"),text("Our story",(pageMap.get("about")||{}).body||"UniqueGiftNest helps you discover personalized gifts for the people you treasure.")],pageMap.get("about")||{}),
-  contact:page("contact","Contact",[hero((pageMap.get("contact")||{}).heading||"We'd love to hear from you",(pageMap.get("contact")||{}).intro||"Have a question or suggestion? Get in touch.","Say hello"),text("Contact UniqueGiftNest",(pageMap.get("contact")||{}).body||"Send us a message at the email address listed below.")],pageMap.get("contact")||{})
+  contact:page("contact","Contact",[hero((pageMap.get("contact")||{}).heading||"We'd love to hear from you",(pageMap.get("contact")||{}).intro||"Have a question or suggestion? Get in touch.","Say hello"),text("Contact UniqueGiftNest",(pageMap.get("contact")||{}).body||"Send us a message at the email address listed below."),make("ContactInfo",{heading:"Get in touch",intro:"Have a question or suggestion? Send us a message."})],pageMap.get("contact")||{})
  },
  products:products.map((p,i)=>({...p,id:p.id||p.slug||`product-${i+1}`})),
  posts:posts.map((p,i)=>({...p,id:p.id||p.slug||`post-${i+1}`}))
