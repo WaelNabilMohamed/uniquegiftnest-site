@@ -2,16 +2,18 @@
 
 A lightweight affiliate-discovery website for personalized gifts. Visitors browse curated gift ideas and continue to Zazzle; this site does not process payments or manage orders.
 
-## Content management
+## Website Studio
 
-The repository is configured for [Pages CMS](https://app.pagescms.org/). Sign in with GitHub, authorize the repository, then open it in Pages CMS.
+Open **/admin/** on the deployed website and sign in with the Cloudflare Pages secret named `ADMIN_PASSWORD`.
 
-- **Products:** create, edit, activate/deactivate and delete gift listings.
-- **Website pages:** edit page copy, visibility and SEO fields.
-- **Blog:** create gift guides, control publication and edit SEO fields.
-- **Site settings:** brand, tagline, canonical URL, contact email and Google Search Console verification token.
+- **Page Builder:** a real visual drag-and-drop editor powered by the open-source Puck editor. Add, remove, duplicate, edit and reorder page sections; preview responsive layouts; publish each page.
+- **Pages:** edit the existing Home, Shop, Wedding, Birthday, New Baby, About and Contact pages, or create/delete additional pages with their own URL slugs.
+- **Products:** add, edit, activate/deactivate, feature and delete Zazzle product links; assign Wedding, Birthday or New Baby categories.
+- **Blog & Guides:** create, edit, publish/unpublish and delete articles.
+- **Site Settings:** manage brand name, tagline, canonical website URL, contact email and Google Search Console verification token.
+- **Media Library:** upload JPG, PNG, WEBP and GIF images (maximum 8 MB) to the private R2 bucket and use the generated same-site image paths in page, product and article fields.
 
-Each save is committed to GitHub. Cloudflare Pages can automatically rebuild from commits on the production branch.
+The visual editor stores page layouts as JSON in R2. Publishing is immediate; it does not require a Git commit or a new Pages deployment. The initial R2 content is seeded from the existing repository content on first sign-in.
 
 ## Cloudflare Pages deployment
 
@@ -19,28 +21,28 @@ Each save is committed to GitHub. Cloudflare Pages can automatically rebuild fro
 - Build output directory: `dist`
 - Root directory: `/`
 - Node.js: 20 or newer
-- Set `SITE_URL` to the final public origin after deployment (for example, `https://uniquegiftnest-site.pages.dev`). For a later custom-domain move, set `SITE_URL` to the new origin and add `CANONICAL_HOST` as the new hostname only (no protocol). The included Pages middleware then issues permanent 301 redirects from the old host while preserving each path and query string; rebuild after changing `SITE_URL`.
 
-The build generates Home, Shop, Wedding, Birthday, New Baby, About, Blog and Contact pages, plus canonical tags, robots.txt and sitemap.xml.
+Create an R2 bucket named **uniquegiftnest-media** and bind it to the Pages project with the variable name **MEDIA_BUCKET**. The binding is declared in `wrangler.toml`; confirm it is present under Pages **Settings → Bindings → R2 bucket**, for both production and preview if you use previews, then redeploy.
 
-## R2 media library
+Add an encrypted Pages secret named **ADMIN_PASSWORD**. Use a long, unique password and never commit it to GitHub. The admin login session is HttpOnly, Secure, SameSite=Strict and expires after eight hours.
 
-A private upload tool is included at **/admin/media/**. It uploads JPG, PNG, WEBP and GIF images (maximum 8 MB) to an R2 bucket and serves them through same-origin URLs such as `/media/uploads/2026/12/<id>.webp`. SVG uploads are rejected. The R2 bucket is private; visitors receive images through the Pages Function route.
+The public pages are rendered from the saved R2 content through Pages Functions. Static assets (CSS, JavaScript and the admin app) are served as static files. The content API, page rendering and media delivery require the R2 binding.
 
-The R2 binding is already declared in `wrangler.toml` as `MEDIA_BUCKET`, pointing to a bucket named **uniquegiftnest-media**. Create that bucket in Cloudflare R2 before the first Pages deployment; Wrangler will attach the binding during deployment. After creating the Pages project, add an encrypted Pages secret named **ADMIN_PASSWORD** (use a long, unique password; never put it in this repository), then redeploy so the Functions receive the secret.
+## Domain and search
 
-Then open `/admin/media/`, sign in, upload an image and copy its returned path into the product **R2 image path** or blog **R2 cover image path** field in Pages CMS. The session cookie is HttpOnly, Secure, SameSite=Strict and expires after eight hours.
+Set the canonical URL in **Site Settings**. For a later custom-domain move, update it to the new HTTPS origin and set the Pages variable `CANONICAL_HOST` to the new hostname only (no protocol). The included middleware issues permanent 301 redirects from the old host while preserving the requested path and query string.
 
-The static website can build without Cloudflare credentials. The media endpoints require the named R2 bucket and the `ADMIN_PASSWORD` secret to be configured in Cloudflare.
+The sitemap is generated from the current published pages and articles. The Google Search Console verification token can be entered in **Site Settings**.
 
 ## Affiliate links
 
-Only HTTPS links on `zazzle.com` and its subdomains are rendered as product links. Add the tracked Zazzle self-promotion/affiliate URL in the product's **Zazzle affiliate URL** field. Products appear publicly only when **Active** is enabled. The site does not accept payments or handle fulfilment.
+Only HTTPS links on `zazzle.com` and its subdomains are rendered as product links. Add the tracked Zazzle self-promotion/affiliate URL in the product's **Zazzle affiliate URL** field. Only active products are shown publicly. The site does not accept payments or handle fulfilment.
 
 ## Local build
 
 ```bash
+npm install
 npm run build
 ```
 
-The generated website is written to `dist/`; source content remains in `content/`.
+The generated website is written to `dist/`. The initial editable content model is generated from the existing `content/pages`, `content/products`, `content/blog` and `content/settings.json` files during the build.
