@@ -19,12 +19,15 @@ function imageType(bytes) {
   if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return ["image/png", "png"];
   if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return ["image/jpeg", "jpg"];
   if (bytes.length >= 12 && String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP") return ["image/webp", "webp"];
-  if (bytes.length >= 6 && String.fromCharCode(...bytes.slice(0, 3)) === "GIF") return ["image/gif", "gif"];
+  if (bytes.length >= 6 && ["GIF87a", "GIF89a"].includes(String.fromCharCode(...bytes.slice(0, 6)))) return ["image/gif", "gif"];
   return null;
 }
 
 export async function onRequestPost({ request, env }) {
+  if (request.headers.get("origin") !== new URL(request.url).origin) return json({ error: "Invalid request origin." }, 403);
   if (!(await authorized(request, env.ADMIN_PASSWORD))) return json({ error: "Please sign in again." }, 401);
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > 9 * 1024 * 1024) return json({ error: "Upload request is too large." }, 413);
   if (!env.MEDIA_BUCKET) return json({ error: "R2 binding MEDIA_BUCKET is not configured." }, 503);
   let form;
   try { form = await request.formData(); } catch { return json({ error: "Invalid upload." }, 400); }
