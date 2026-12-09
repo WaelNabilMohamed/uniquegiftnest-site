@@ -17,6 +17,7 @@ jobs:
       - run: npm run build
       - name: Validate Pages Function syntax
         run: |
+          node --check functions/_middleware.js
           node --check functions/api/admin/login.js
           node --check functions/api/media/upload.js
           node --check 'functions/media/[[path]].js'
