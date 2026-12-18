@@ -3,9 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 
-const predefinedCategories = ['Wedding', 'Birthday', 'New Baby'];
-
 export async function getStaticPaths() {
+  const predefinedCategories = ['Wedding', 'Birthday', 'New Baby'];
   const products = await getCollection('products');
   const names = [...new Set([...predefinedCategories, ...products.map((item) => item.data.category)])];
   return names.map((name) => {
