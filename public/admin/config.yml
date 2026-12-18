@@ -41,11 +41,22 @@ collections:
       - { label: URL Slug, name: slug, widget: string }
       - { label: Category, name: category, widget: string }
       - { label: Zazzle Affiliate URL, name: affiliate_url, widget: string }
-      - { label: Main Image, name: image, widget: image }
+      - label: Main Image
+        name: image
+        widget: image
+        media_libraries:
+          cloudflare_r2:
+            prefix: products/{{slug}}/
       - label: Product Gallery
         name: gallery
         widget: list
-        field: { label: Image, name: image, widget: image }
+        field:
+          label: Image
+          name: image
+          widget: image
+          media_libraries:
+            cloudflare_r2:
+              prefix: products/{{slug}}/
       - { label: Short Description, name: description, widget: text }
       - { label: Product Details, name: body, widget: markdown }
       - { label: Featured, name: featured, widget: boolean, default: false }
@@ -79,12 +90,42 @@ collections:
     extension: md
     format: frontmatter
     slug: '{{slug}}'
+    preview_path: '{{slug}}/'
     fields:
       - { label: Page Title, name: title, widget: string }
       - { label: URL Slug, name: slug, widget: string }
       - { label: SEO Title, name: seo_title, widget: string, required: false }
       - { label: SEO Description, name: seo_description, widget: text, required: false }
-      - { label: Page Content, name: body, widget: markdown }
+      - label: Page Sections
+        name: sections
+        widget: list
+        required: false
+        fields:
+          - label: Section Type
+            name: type
+            widget: select
+            options:
+              - { label: Hero, value: hero }
+              - { label: Category Grid, value: category_grid }
+              - { label: Featured Products, value: featured_products }
+              - { label: Text, value: text }
+              - { label: Call to Action, value: call_to_action }
+          - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+          - { label: Heading, name: heading, widget: string, required: false }
+          - { label: Text, name: text, widget: text, required: false }
+          - { label: Image, name: image, widget: image, required: false }
+          - { label: Button Label, name: button_label, widget: string, required: false }
+          - { label: Button URL, name: button_url, widget: string, required: false }
+          - label: Cards
+            name: cards
+            widget: list
+            required: false
+            fields:
+              - { label: Card Title, name: title, widget: string }
+              - { label: Card Text, name: text, widget: string, required: false }
+              - { label: Card URL, name: url, widget: string }
+              - { label: Card Image, name: image, widget: image, required: false }
+      - { label: Additional Page Content, name: body, widget: markdown, required: false }
 
   - name: settings
     label: Site Settings
@@ -102,4 +143,11 @@ collections:
             fields:
               - { label: Label, name: label, widget: string }
               - { label: URL, name: url, widget: string }
+              - label: Dropdown Items
+                name: children
+                widget: list
+                required: false
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: URL, name: url, widget: string }
           - { label: Footer Text, name: footer_text, widget: string }

@@ -12,17 +12,25 @@ const { title = 'UniqueGiftNest | Personalized Gifts', description = settings.ta
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div class="announcement">Thoughtful gifts. Personal touches. Memories that last.</div>
     <header class="site-header">
       <a class="brand" href="/" aria-label="UniqueGiftNest home"><span class="brand-mark">u</span><span>UniqueGift<span>Nest</span></span></a>
       <nav aria-label="Main navigation">
-        {settings.navigation.map((item) => <a href={item.url}>{item.label}</a>)}
+        {settings.navigation.map((item) => item.children?.length ? (
+          <div class="nav-dropdown">
+            <a href={item.url}>{item.label} <span aria-hidden="true">⌄</span></a>
+            <div class="dropdown-menu">{item.children.map((child) => <a href={child.url}>{child.label}</a>)}</div>
+          </div>
+        ) : <a href={item.url}>{item.label}</a>)}
       </nav>
       <a class="header-shop" href="/shop/">Find a gift <span aria-hidden="true">↗</span></a>
     </header>

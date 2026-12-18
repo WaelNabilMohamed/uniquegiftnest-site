@@ -1,0 +1,39 @@
+---
+import ProductCard from './ProductCard.astro';
+const { section, products = [] } = Astro.props;
+---
+{section.type === 'hero' && <section class="hero">
+  <div class="hero-copy">
+    {section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}
+    <h1>{section.heading}</h1>
+    {section.text && <p class="hero-text">{section.text}</p>}
+    {section.button_label && <a class="button" href={section.button_url || '/shop/'}>{section.button_label} →</a>}
+  </div>
+  {section.image ? <img class="hero-image" src={section.image} alt={section.heading || ''} /> : <div class="hero-art"><span>Made<br />just for you</span><i>✳</i></div>}
+</section>}
+{section.type === 'category_grid' && <section class="section">
+  <div class="section-heading"><div>{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2></div></div>
+  <div class="cards">{(section.cards || []).map((card) => <a class="category-card" href={card.url}>{card.image && <img src={card.image} alt="" loading="lazy" />}<span>{card.text}</span><strong>{card.title}</strong></a>)}</div>
+</section>}
+{section.type === 'featured_products' && <section class="section">
+  <div class="section-heading"><div>{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2></div><a href="/shop/">Shop all →</a></div>
+  <div class="product-grid">{products.slice(0, 8).map((product) => <ProductCard product={product} />)}</div>
+</section>}
+{section.type === 'text' && <section class="section text-section">{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2><p>{section.text}</p></section>}
+{section.type === 'call_to_action' && <section class="closing">{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2>{section.text && <p>{section.text}</p>}{section.button_label && <a class="button button-light" href={section.button_url || '/shop/'}>{section.button_label} →</a>}</section>}
+<style>
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:var(--plum);margin:0 0 1rem}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:3rem;padding:5.5rem 0}
+.hero h1{font:500 clamp(3.2rem,6vw,5.8rem)/.98 var(--serif);letter-spacing:-.045em;margin:0 0 1.4rem;color:var(--ink)}
+.hero-text{font-size:1.08rem;line-height:1.8;color:var(--muted);max-width:470px;margin:0 0 2rem}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:.95rem 1.5rem;background:var(--plum);color:white;border-radius:3px;font-size:.86rem;font-weight:650}
+.hero-image,.hero-art{width:100%;min-height:420px;aspect-ratio:1/1;object-fit:cover;background:#eee8f1;border-radius:48% 48% 4px 4px}
+.hero-art{position:relative;display:grid;place-items:center;color:#73547b;font:500 3rem/1.1 var(--serif);text-align:center}
+.hero-art:before{content:"";position:absolute;width:72%;height:72%;border:1px solid #d5c8dc;border-radius:50%}.hero-art i{position:absolute;right:16%;top:12%;font-style:normal;font-size:3rem}
+.section{padding:4rem 0}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:1.8rem}.section-heading h2,.text-section h2,.closing h2{font:500 clamp(2.2rem,4vw,3.2rem)/1.1 var(--serif);letter-spacing:-.03em;margin:0;color:var(--ink)}.section-heading>a{color:var(--plum);font-size:.85rem;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.category-card{min-height:220px;padding:1.5rem;display:flex;flex-direction:column;justify-content:end;gap:.35rem;background:#eee7ef;color:var(--ink);position:relative;overflow:hidden}.category-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.category-card:has(img):after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#201a25a6)}.category-card span,.category-card strong{position:relative;z-index:1}.category-card span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}.category-card strong{font:500 2rem var(--serif)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.text-section{max-width:800px;margin:auto}.text-section>p:last-child{font-size:1.05rem;line-height:1.85;color:var(--muted)}
+.closing{text-align:center;background:var(--plum);color:white;padding:4.5rem 1.5rem;margin:3rem 0}.closing .eyebrow{color:#e5d7e8}.closing h2{color:white;margin-bottom:1rem}.closing>p:not(.eyebrow){color:#f0eaf1}.button-light{background:white;color:var(--plum);margin-top:.7rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:3.5rem 0;gap:2rem}.hero-image,.hero-art{min-height:300px}.cards{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,1fr)}.section{padding:3rem 0}}
+</style>

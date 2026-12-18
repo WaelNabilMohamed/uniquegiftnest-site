@@ -4,10 +4,16 @@
   "logo": "",
   "navigation": [
     { "label": "Home", "url": "/" },
-    { "label": "Shop", "url": "/shop/" },
-    { "label": "Wedding", "url": "/category/wedding/" },
-    { "label": "Birthday", "url": "/category/birthday/" },
-    { "label": "New Baby", "url": "/category/new-baby/" },
+    {
+      "label": "Shop",
+      "url": "/shop/",
+      "children": [
+        { "label": "All Gifts", "url": "/shop/" },
+        { "label": "Wedding", "url": "/category/wedding/" },
+        { "label": "Birthday", "url": "/category/birthday/" },
+        { "label": "New Baby", "url": "/category/new-baby/" }
+      ]
+    },
     { "label": "Blog", "url": "/blog/" },
     { "label": "About", "url": "/about/" },
     { "label": "Contact", "url": "/contact/" }

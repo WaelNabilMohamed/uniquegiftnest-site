@@ -31,6 +31,22 @@ const blog = defineCollection({
   }),
 });
 
+const pageSection = z.object({
+  type: z.enum(['hero', 'category_grid', 'featured_products', 'text', 'call_to_action']),
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  text: z.string().optional(),
+  image: z.string().optional(),
+  button_label: z.string().optional(),
+  button_url: z.string().optional(),
+  cards: z.array(z.object({
+    title: z.string(),
+    text: z.string().optional(),
+    url: z.string(),
+    image: z.string().optional(),
+  })).optional(),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
@@ -38,6 +54,7 @@ const pages = defineCollection({
     slug: z.string(),
     seo_title: z.string().optional(),
     seo_description: z.string().optional(),
+    sections: z.array(pageSection).optional(),
   }),
 });
 
