@@ -2,18 +2,25 @@
 
 A lightweight affiliate-discovery website for personalized gifts. Visitors browse curated gift ideas and continue to Zazzle; this site does not process payments or manage orders.
 
-## Website Studio
+## Content management
 
-Open **/admin/** on the deployed website and sign in with the Cloudflare Pages secret named `ADMIN_PASSWORD`.
+Open **/admin/** on the deployed website to use **Sveltia CMS**.
 
-- **Page Builder:** a real visual drag-and-drop editor powered by the open-source Puck editor. Add, remove, duplicate, edit and reorder page sections; preview responsive layouts; publish each page.
-- **Pages:** edit the existing Home, Shop, Wedding, Birthday, New Baby, About and Contact pages, or create/delete additional pages with their own URL slugs.
-- **Products:** add, edit, activate/deactivate, feature and delete Zazzle product links; assign Wedding, Birthday or New Baby categories.
-- **Blog & Guides:** create, edit, publish/unpublish and delete articles.
-- **Site Settings:** manage brand name, tagline, canonical website URL, contact email and Google Search Console verification token.
-- **Media Library:** upload JPG, PNG, WEBP and GIF images (maximum 8 MB) to the private R2 bucket and use the generated same-site image paths in page, product and article fields.
+- **Products:** create, edit, publish, feature, sort and remove Zazzle products; manage category, description, product image and tracked Zazzle URL.
+- **Website Pages:** edit the existing Shop, Wedding, Birthday, New Baby, About and Contact pages, including headings, page copy and SEO title/description.
+- **Blog & Gift Guides:** create, edit, publish/unpublish and delete articles with cover images and SEO fields.
+- **Site Settings:** manage the brand, tagline, homepage hero and about content, canonical URL, contact email and Google Search Console verification.
+- **Images:** upload and select images in the CMS. Files are stored in `assets/uploads` in the GitHub repository. The separate **/admin/media/** tool remains available for uploads to the Cloudflare R2 media bucket.
 
-The visual editor stores page layouts as JSON in R2. Publishing is immediate; it does not require a Git commit or a new Pages deployment. The initial R2 content is seeded from the existing repository content on first sign-in. The Contact page's form opens the visitor's configured email application (mailto); it does not send mail through a server. A WhatsApp button appears when a number is entered in Site Settings.
+### Sign-in
+
+Sveltia CMS uses the GitHub backend and the production branch `cloudflare-mvp`. On the sign-in screen choose **Sign in with GitHub token** and paste a fine-grained GitHub personal access token restricted to this repository, with **Contents: Read and write** permission and Metadata read access. The token stays in the browser; never put it in this repository or in a public config file.
+
+This token-based sign-in avoids requiring a paid service or another server. A dedicated OAuth authenticator can be added later if multiple editors need a simpler sign-in.
+
+### Publishing
+
+Sveltia CMS commits content changes directly to `cloudflare-mvp`. Cloudflare Pages then builds and deploys the updated site through its existing Git integration. Changes reach the live site after that deployment succeeds.
 
 ## Cloudflare Pages deployment
 
@@ -21,33 +28,28 @@ The visual editor stores page layouts as JSON in R2. Publishing is immediate; it
 - Build output directory: `dist`
 - Root directory: `/`
 - Node.js: 20 or newer
+- Production branch: `cloudflare-mvp`
 
-Create an R2 bucket named **uniquegiftnest-media** and bind it to the Pages project with the variable name **MEDIA_BUCKET**. The binding is declared in `wrangler.toml`; confirm it is present under Pages **Settings → Bindings → R2 bucket**, for both production and preview if you use previews, then redeploy.
+Create an R2 bucket named **uniquegiftnest-media** and bind it to the Pages project with the variable name **MEDIA_BUCKET**. The binding is declared in `wrangler.toml`; confirm it is present under Pages **Settings → Bindings → R2 bucket** for production and preview if previews are used.
 
-Add an encrypted Pages secret named **ADMIN_PASSWORD**. Use a long, unique password and never commit it to GitHub. The admin login session is HttpOnly, Secure, SameSite=Strict and expires after eight hours.
+Keep the encrypted Pages secret **ADMIN_PASSWORD** for the separate R2 Media Library at `/admin/media/`. Use a long, unique password and never commit it to GitHub.
 
-The public pages are rendered from the saved R2 content through Pages Functions. Static assets (CSS, JavaScript and the admin app) are served as static files. The content API, page rendering and media delivery require the R2 binding.
+## Free-tier notes
 
-
-## Free-tier capacity notes
-
-Cloudflare's published Free limits currently include:
-
-- Pages builds: up to 500 per month. Normal page edits and product/article publishing are saved to R2 and do not trigger a build.
-- Workers/Pages Functions: 100,000 invocations per day and 10 ms CPU time per request. Dynamic HTML page requests, admin API calls and R2 media requests routed through Functions share this account-level daily request allowance. Requests for static CSS, JavaScript and other assets that bypass Functions are free and unlimited.
-- R2 Standard: 10 GB-month storage, 1 million Class A operations and 10 million Class B operations per month; internet egress is free.
-
-These are account-wide limits and can change. Monitor Cloudflare usage; usage beyond the included R2 allowance can be billable. [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) · [Pages Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/) · [R2 pricing](https://developers.cloudflare.com/r2/pricing/) · [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+CMS content edits commit to GitHub and trigger the existing Pages build/deploy pipeline, so repeated edits can use the monthly Pages build allowance. Monitor current Cloudflare usage and limits:
+- [Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
+- [Pages Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/)
+- [R2 pricing](https://developers.cloudflare.com/r2/pricing/)
 
 ## Domain and search
 
-Set the canonical URL in **Site Settings**. For a later custom-domain move, update it to the new HTTPS origin and set the Pages variable `CANONICAL_HOST` to the new hostname only (no protocol). The included middleware issues permanent 301 redirects from the old host while preserving the requested path and query string.
+Set the canonical URL in **Site Settings**. For a later custom-domain move, update it to the new HTTPS origin and set the Pages variable `CANONICAL_HOST` to the new hostname only (no protocol).
 
-The sitemap is generated from the current published pages and articles. The Google Search Console verification token can be entered in **Site Settings**.
+The sitemap is generated from the current published pages and articles. Enter the Google Search Console verification token in **Site Settings**.
 
 ## Affiliate links
 
-Only HTTPS links on `zazzle.com` and its subdomains are rendered as product links. Add the tracked Zazzle self-promotion/affiliate URL in the product's **Zazzle affiliate URL** field. Only active products are shown publicly. The site does not accept payments or handle fulfilment.
+Only HTTPS links on `zazzle.com` and its subdomains are rendered as product links. Add the tracked Zazzle self-promotion/affiliate URL in the product's **Zazzle Affiliate URL** field. Only active products are shown publicly. The site does not accept payments or handle fulfilment.
 
 ## Local build
 
@@ -56,4 +58,4 @@ npm install
 npm run build
 ```
 
-The generated website is written to `dist/`. The initial editable content model is generated from the existing `content/pages`, `content/products`, `content/blog` and `content/settings.json` files during the build.
+The generated website is written to `dist/`.
