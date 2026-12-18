@@ -9,10 +9,6 @@ backend:
 media_folder: assets/uploads
 public_folder: /assets/uploads
 
-site_url: https://uniquegiftnest.pages.dev
-display_url: https://uniquegiftnest.pages.dev
-logo_url: /assets/images/logo.svg
-
 collections:
   - name: products
     label: Products
