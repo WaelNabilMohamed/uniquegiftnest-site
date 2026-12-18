@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => ({ params: { slug: product.data.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+const { Content } = await render(product);
+const images = [product.data.image, ...product.data.gallery].filter(Boolean);
+const seoTitle = product.data.seo_title || product.data.title;
+const seoDescription = product.data.seo_description || product.data.description;
+---
+<BaseLayout title={`${seoTitle} | UniqueGiftNest`} description={seoDescription}>
+  <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/shop/">Shop</a><span>/</span><span>{product.data.title}</span></nav>
+  <article class="product-detail">
+    <div class="gallery">
+      <img class="main-image" src={product.data.image} alt={product.data.title} fetchpriority="high" />
+      {images.length > 1 && <div class="thumbs">{images.map((image, index) => <img src={image} alt={`${product.data.title} view ${index + 1}`} loading="lazy" />)}</div>}
+    </div>
+    <div class="details">
+      <p class="eyebrow">{product.data.category}</p>
+      <h1>{product.data.title}</h1>
+      <p class="description">{product.data.description}</p>
+      <a class="button" href={product.data.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Personalize on Zazzle ↗</a>
+      <p class="affiliate-note">You’ll be taken to Zazzle to view and personalize this gift.</p>
+      <div class="product-copy"><Content /></div>
+    </div>
+  </article>
+</BaseLayout>
+<style>.crumbs{display:flex;gap:.6rem;align-items:center;color:var(--muted);font-size:.75rem;padding:2rem 0}.product-detail{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;padding:0 0 5rem}.main-image{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1edf2}.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:.6rem}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;background:#f1edf2}.details{padding:1.5rem 0}.details h1{font:500 clamp(2.5rem,4vw,4rem)/1.05 var(--serif);margin:.4rem 0 1rem}.description{color:var(--muted);line-height:1.8}.affiliate-note{font-size:.75rem;color:var(--muted);margin-top:.8rem}.product-copy{margin-top:2rem;line-height:1.8}.product-copy :global(h2),.product-copy :global(h3){font-family:var(--serif);font-weight:500}@media(max-width:760px){.product-detail{grid-template-columns:1fr;gap:1rem}.details{padding:0}.crumbs{padding:1.2rem 0}}</style>
