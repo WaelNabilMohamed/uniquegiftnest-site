@@ -32,8 +32,8 @@ collections:
         widget: select
         options: [Wedding, Birthday, New Baby]
       - { name: description, label: Short Description, widget: markdown, required: false }
-      - { name: image, label: Main Product Image, widget: image, required: false, required: false }
-      - { name: zazzle_url, label: Zazzle Affiliate URL, widget: string, required: false, required: false }
+      - { name: image, label: Main Product Image, widget: image, required: false }
+      - { name: zazzle_url, label: Zazzle Affiliate URL, widget: string, required: false }
       - { name: active, label: Publish Product, widget: boolean, default: false }
       - { name: featured, label: Show on Homepage, widget: boolean, default: false }
       - { name: sort_order, label: Display Order, widget: number, default: 0 }
@@ -77,7 +77,7 @@ collections:
       - { name: slug, label: URL Slug, widget: string, required: true }
       - { name: date, label: Publication Date, widget: datetime, time_format: false, format: YYYY-MM-DD, required: false }
       - { name: excerpt, label: Short Summary, widget: text, required: false }
-      - { name: cover, label: Cover Image, widget: image, required: false, required: false }
+      - { name: cover, label: Cover Image, widget: image, required: false }
       - { name: body, label: Article Content, widget: markdown }
       - { name: seo_title, label: SEO Title, widget: string }
       - { name: seo_description, label: SEO Description, widget: text }
