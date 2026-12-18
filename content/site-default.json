@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "settings": {
+    "brand": "UniqueGiftNest",
+    "tagline": "Personalized gifts made meaningful.",
+    "site_url": "",
+    "contact_email": "",
+    "google_site_verification": ""
+  },
+  "pages": {
+    "home": {
+      "title": "Make every gift feel uniquely theirs.",
+      "seoTitle": "Personalized Gifts Made Meaningful",
+      "seoDescription": "Discover thoughtful personalized gifts for weddings, birthdays and new babies.",
+      "data": {
+        "root": {
+          "props": {
+            "pageTitle": "Home",
+            "seoDescription": ""
+          }
+        },
+        "content": []
+      }
+    },
+    "wedding": {
+      "title": "Wedding Gifts",
+      "data": {
+        "root": {
+          "props": {}
+        },
+        "content": []
+      }
+    },
+    "birthday": {
+      "title": "Birthday Gifts",
+      "data": {
+        "root": {
+          "props": {}
+        },
+        "content": []
+      }
+    },
+    "new-baby": {
+      "title": "New Baby Gifts",
+      "data": {
+        "root": {
+          "props": {}
+        },
+        "content": []
+      }
+    },
+    "shop": {
+      "title": "Shop Personalized Gifts",
+      "data": {
+        "root": {
+          "props": {}
+        },
+        "content": []
+      }
+    },
+    "about": {
+      "title": "About UniqueGiftNest",
+      "data": {
+        "root": {
+          "props": {}
+        },
+        "content": []
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "data": {
+        "root": {
+          "props": {}
+        },
+        "content": []
+      }
+    }
+  },
+  "products": [],
+  "posts": []
+}
