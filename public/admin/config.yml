@@ -154,3 +154,4 @@ collections:
                   - { label: Label, name: label, widget: string }
                   - { label: URL, name: url, widget: string }
           - { label: Footer Text, name: footer_text, widget: string }
+          - { label: WhatsApp Number (international format, digits only), name: whatsapp_number, widget: string, required: false }

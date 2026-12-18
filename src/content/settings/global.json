@@ -3,20 +3,45 @@
   "tagline": "Personalized Gifts Made Meaningful",
   "logo": "",
   "navigation": [
-    { "label": "Home", "url": "/" },
+    {
+      "label": "Home",
+      "url": "/"
+    },
     {
       "label": "Shop",
       "url": "/shop/",
       "children": [
-        { "label": "All Gifts", "url": "/shop/" },
-        { "label": "Wedding", "url": "/category/wedding/" },
-        { "label": "Birthday", "url": "/category/birthday/" },
-        { "label": "New Baby", "url": "/category/new-baby/" }
+        {
+          "label": "All Gifts",
+          "url": "/shop/"
+        },
+        {
+          "label": "Wedding",
+          "url": "/category/wedding/"
+        },
+        {
+          "label": "Birthday",
+          "url": "/category/birthday/"
+        },
+        {
+          "label": "New Baby",
+          "url": "/category/new-baby/"
+        }
       ]
     },
-    { "label": "Blog", "url": "/blog/" },
-    { "label": "About", "url": "/about/" },
-    { "label": "Contact", "url": "/contact/" }
+    {
+      "label": "Blog",
+      "url": "/blog/"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact/"
+    }
   ],
-  "footer_text": "Thoughtful personalized gifts for life's meaningful moments."
+  "footer_text": "Thoughtful personalized gifts for life's meaningful moments.",
+  "whatsapp_number": ""
 }
