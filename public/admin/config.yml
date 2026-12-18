@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: WaelNabilMohamed/uniquegiftnest-site
+  branch: rebuild-from-zero
+
+media_folder: public/media
+public_folder: /media
+
+media_libraries:
+  cloudflare_r2:
+    label: UniqueGiftNest R2
+    access_key_id: REPLACE_WITH_R2_ACCESS_KEY_ID
+    bucket: uniquegiftnest-media
+    account_id: REPLACE_WITH_CLOUDFLARE_ACCOUNT_ID
+    public_url: REPLACE_WITH_R2_PUBLIC_URL
+    prefix: uniquegiftnest/
+    jurisdiction: eu
+    default: true
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 86
+        width: 2400
+        height: 2400
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: src/content/products
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { label: Product Name, name: title, widget: string }
+      - { label: URL Slug, name: slug, widget: string }
+      - { label: Category, name: category, widget: string }
+      - { label: Zazzle Affiliate URL, name: affiliate_url, widget: string }
+      - { label: Main Image, name: image, widget: image }
+      - label: Product Gallery
+        name: gallery
+        widget: list
+        field: { label: Image, name: image, widget: image }
+      - { label: Short Description, name: description, widget: text }
+      - { label: Product Details, name: body, widget: markdown }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: SEO Title, name: seo_title, widget: string, required: false }
+      - { label: SEO Description, name: seo_description, widget: text, required: false }
+      - { label: SEO Keywords, name: seo_keywords, widget: list, required: false, field: { label: Keyword, name: keyword, widget: string } }
+
+  - name: blog
+    label: Blog
+    label_singular: Article
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish Date, name: pubDate, widget: datetime }
+      - { label: Featured Image, name: image, widget: image, required: false }
+      - { label: Excerpt, name: description, widget: text }
+      - { label: Category, name: category, widget: string }
+      - { label: Article, name: body, widget: markdown }
+      - { label: SEO Title, name: seo_title, widget: string, required: false }
+      - { label: SEO Description, name: seo_description, widget: text, required: false }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: src/content/pages
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { label: Page Title, name: title, widget: string }
+      - { label: URL Slug, name: slug, widget: string }
+      - { label: SEO Title, name: seo_title, widget: string, required: false }
+      - { label: SEO Description, name: seo_description, widget: text, required: false }
+      - { label: Page Content, name: body, widget: markdown }
+
+  - name: settings
+    label: Site Settings
+    files:
+      - label: Global Settings
+        name: global
+        file: src/content/settings/global.json
+        fields:
+          - { label: Site Name, name: site_name, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Logo, name: logo, widget: image, required: false }
+          - label: Navigation
+            name: navigation
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+          - { label: Footer Text, name: footer_text, widget: string }

@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+const products = await getCollection('products', ({ data }) => data.featured);
+const latest = products.slice(0, 8);
+---
+
+<BaseLayout title="Personalized Gifts | UniqueGiftNest" description="Discover thoughtful personalized gifts for weddings, birthdays, new babies, and every meaningful moment.">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Gifts with a personal touch</p>
+      <h1>Make every moment <em>meaningful.</em></h1>
+      <p>Discover personalized gifts made to celebrate the people and moments that matter most.</p>
+      <a class="button" href="/shop/">Explore the collection</a>
+    </div>
+    <div class="hero-art" aria-label="Gift collection showcase">
+      <div class="art-card art-card-one">Made just<br />for you</div>
+      <div class="art-card art-card-two">A little<br />more personal</div>
+      <span class="art-spark">✳</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div><p class="eyebrow">Find the perfect gift</p><h2>Shop by occasion</h2></div>
+      <a href="/shop/">View all gifts <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="occasion-grid">
+      <a class="occasion occasion-wedding" href="/category/wedding/"><span>For the big day</span><strong>Wedding</strong></a>
+      <a class="occasion occasion-birthday" href="/category/birthday/"><span>Celebrate them</span><strong>Birthday</strong></a>
+      <a class="occasion occasion-baby" href="/category/new-baby/"><span>Welcome little one</span><strong>New Baby</strong></a>
+    </div>
+  </section>
+
+  {#if latest.length}
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">Picked with care</p><h2>Featured gifts</h2></div><a href="/shop/">Shop all <span aria-hidden="true">→</span></a></div>
+      <div class="product-grid">
+        {latest.map((product) => <ProductCard product={product} />)}
+      </div>
+    </section>
+  {/if}
+
+  <section class="closing">
+    <p class="eyebrow">A gift that feels like them</p>
+    <h2>It's the little details<br />that make it unforgettable.</h2>
+    <a class="button button-light" href="/shop/">Find your thoughtful gift</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:3rem;padding:5.5rem 0 5rem}
+  .hero-copy{max-width:610px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:var(--plum);margin:0 0 1rem}
+  h1{font-family:var(--serif);font-size:clamp(3.2rem,6vw,5.8rem);line-height:.98;letter-spacing:-.045em;font-weight:500;margin:0 0 1.4rem;color:var(--ink)}
+  h1 em{color:var(--plum);font-weight:500}.hero-copy>p:not(.eyebrow){font-size:1.08rem;line-height:1.8;color:var(--muted);max-width:470px;margin:0 0 2rem}
+  .button{display:inline-flex;align-items:center;justify-content:center;padding:.95rem 1.5rem;background:var(--plum);color:white;border-radius:3px;font-size:.86rem;font-weight:650;letter-spacing:.02em}
+  .hero-art{min-height:440px;position:relative;background:#eee8f1;border-radius:48% 48% 4px 4px;overflow:hidden;display:grid;place-items:center}
+  .hero-art:before{content:"";position:absolute;width:72%;height:72%;border:1px solid #d5c8dc;border-radius:50%}
+  .art-card{position:absolute;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:2rem;line-height:1.1;box-shadow:0 18px 50px #33213c22}
+  .art-card-one{width:210px;height:260px;background:#fffaf5;transform:rotate(-8deg);left:18%;top:20%;color:#6b4d70}
+  .art-card-two{width:190px;height:230px;background:#d7c4dc;transform:rotate(8deg);right:13%;bottom:13%;color:#44304a}
+  .art-spark{position:absolute;right:17%;top:12%;font-size:3rem;color:#a27baa}
+  .section{padding:4.5rem 0}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:1.8rem}.section-heading h2,.closing h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);letter-spacing:-.03em;margin:0;color:var(--ink)}.section-heading>a{color:var(--plum);font-size:.85rem;font-weight:650}
+  .occasion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.occasion{min-height:230px;padding:1.5rem;display:flex;flex-direction:column;justify-content:end;gap:.35rem;color:var(--ink);border-radius:3px}.occasion span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}.occasion strong{font-family:var(--serif);font-size:2.2rem;font-weight:500}.occasion-wedding{background:#eee7ef}.occasion-birthday{background:#f5e8e0}.occasion-baby{background:#e5ece8}
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}.closing{text-align:center;background:var(--plum);color:white;padding:4.5rem 1.5rem;margin:3rem 0}.closing .eyebrow{color:#e5d7e8}.closing h2{color:white;margin-bottom:1.7rem}.button-light{background:white;color:var(--plum)}
+  @media(max-width:760px){.hero{grid-template-columns:1fr;padding:3.5rem 0;gap:2rem}.hero-art{min-height:330px}.occasion-grid{grid-template-columns:1fr}.occasion{min-height:160px}.product-grid{grid-template-columns:repeat(2,1fr)}.section{padding:3rem 0}.section-heading{align-items:start;gap:1rem}.section-heading>a{white-space:nowrap;margin-top:2rem}}
+</style>

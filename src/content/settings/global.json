@@ -1,0 +1,16 @@
+{
+  "site_name": "UniqueGiftNest",
+  "tagline": "Personalized Gifts Made Meaningful",
+  "logo": "",
+  "navigation": [
+    { "label": "Home", "url": "/" },
+    { "label": "Shop", "url": "/shop/" },
+    { "label": "Wedding", "url": "/category/wedding/" },
+    { "label": "Birthday", "url": "/category/birthday/" },
+    { "label": "New Baby", "url": "/category/new-baby/" },
+    { "label": "Blog", "url": "/blog/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "Contact", "url": "/contact/" }
+  ],
+  "footer_text": "Thoughtful personalized gifts for life's meaningful moments."
+}
