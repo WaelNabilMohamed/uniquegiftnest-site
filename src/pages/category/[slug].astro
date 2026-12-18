@@ -2,16 +2,22 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+
+const predefinedCategories = ['Wedding', 'Birthday', 'New Baby'];
+
 export async function getStaticPaths() {
   const products = await getCollection('products');
-  const categories = [...new Set(products.map((item) => item.data.category.toLowerCase().replaceAll(' ', '-')))];
-  return categories.map((slug) => ({ params: { slug }, props: { products: products.filter((item) => item.data.category.toLowerCase().replaceAll(' ', '-') === slug) } }));
+  const names = [...new Set([...predefinedCategories, ...products.map((item) => item.data.category)])];
+  return names.map((name) => {
+    const slug = name.toLowerCase().replaceAll(' ', '-');
+    const categoryProducts = products.filter((item) => item.data.category.toLowerCase().replaceAll(' ', '-') === slug);
+    return { params: { slug }, props: { category: name, products: categoryProducts } };
+  });
 }
-const { products } = Astro.props;
-const category = products[0]?.data.category ?? 'Gifts';
+const { products, category } = Astro.props;
 ---
 <BaseLayout title={`${category} Gifts | UniqueGiftNest`} description={`Explore thoughtful personalized ${category.toLowerCase()} gifts.`}>
   <section class="page-intro"><p class="eyebrow">Shop by occasion</p><h1>{category} <em>Gifts</em></h1><p>Personalized finds to make the occasion extra special.</p></section>
-  <div class="product-grid">{products.map((product) => <ProductCard product={product} />)}</div>
+  {products.length ? <div class="product-grid">{products.map((product) => <ProductCard product={product} />)}</div> : <p class="empty">New personalized gifts are coming soon.</p>}
 </BaseLayout>
-<style>.page-intro{text-align:center;padding:4rem 0 2rem}.page-intro h1{font:500 clamp(2.7rem,6vw,4.5rem)/1 var(--serif);margin:.3rem 0 1rem}.page-intro h1 em{color:var(--plum)}.page-intro>p:last-child{color:var(--muted)}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;padding-bottom:4rem}@media(max-width:760px){.product-grid{grid-template-columns:repeat(2,1fr)}}</style>
+<style>.page-intro{text-align:center;padding:4rem 0 2rem}.page-intro h1{font:500 clamp(2.7rem,6vw,4.5rem)/1 var(--serif);margin:.3rem 0 1rem}.page-intro h1 em{color:var(--plum)}.page-intro>p:last-child,.empty{color:var(--muted)}.empty{text-align:center;padding:3rem}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;padding-bottom:4rem}@media(max-width:760px){.product-grid{grid-template-columns:repeat(2,1fr)}}</style>

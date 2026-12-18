@@ -13,11 +13,11 @@ const { section, products = [] } = Astro.props;
 </section>}
 {section.type === 'category_grid' && <section class="section">
   <div class="section-heading"><div>{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2></div></div>
-  <div class="cards">{(section.cards || []).map((card) => <a class="category-card" href={card.url}>{card.image && <img src={card.image} alt="" loading="lazy" />}<span>{card.text}</span><strong>{card.title}</strong></a>)}</div>
+  <div class="cards">{(section.cards || []).map((card: { title: string; text?: string; url: string; image?: string }) => <a class="category-card" href={card.url}>{card.image && <img src={card.image} alt="" loading="lazy" />}<span>{card.text}</span><strong>{card.title}</strong></a>)}</div>
 </section>}
 {section.type === 'featured_products' && <section class="section">
   <div class="section-heading"><div>{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2></div><a href="/shop/">Shop all →</a></div>
-  <div class="product-grid">{products.slice(0, 8).map((product) => <ProductCard product={product} />)}</div>
+  <div class="product-grid">{products.slice(0, 8).map((product: any) => <ProductCard product={product} />)}</div>
 </section>}
 {section.type === 'text' && <section class="section text-section">{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2><p>{section.text}</p></section>}
 {section.type === 'call_to_action' && <section class="closing">{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2>{section.text && <p>{section.text}</p>}{section.button_label && <a class="button button-light" href={section.button_url || '/shop/'}>{section.button_label} →</a>}</section>}
