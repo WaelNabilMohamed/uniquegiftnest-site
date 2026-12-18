@@ -27,6 +27,9 @@ media_libraries:
         width: 2400
         height: 2400
 
+output:
+  omit_empty_optional_fields: true
+
 collections:
   - name: products
     label: Products
